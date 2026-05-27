@@ -241,6 +241,7 @@ blockquote {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: var(--border-width) solid rgba(17, 17, 17, 0.1);
+  color: #000;
 }
 
 .site-header__inner {
@@ -248,6 +249,10 @@ blockquote {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+  color: #fff;
+}
+.site-header.scrolled .site-header__inner {
+  color: #000;
 }
 
 .site-logo {
@@ -312,13 +317,62 @@ blockquote {
    HERO
    ============================================= */
 .hero {
-  min-height: 100svh;
-  padding-top: calc(var(--space-2xl) + 4rem);
-  padding-bottom: var(--space-xl);
-  display: grid;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero__bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* dark overlay so text is readable */
+.hero__bg-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* text sits on top */
+.hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero__text {
+    max-width: 600px;
+}
+
+.hero__logo {
+    width: auto;
+    max-width: 600px;
+    height: auto;
+    margin-bottom: var(--space-md);
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.hero__title {
+    color: var(--color-text-inverse);
+    font-size: var(--text-hero);
+    line-height: 0.95;
+    margin-bottom: var(--space-md);
+}
+
+.hero__subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--space-lg);
 }
 
 .hero__title {
@@ -339,7 +393,7 @@ blockquote {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-lg);
-  align-items: end;
+  /* align-items: end; */
 }
 
 .hero__image-collage {
@@ -352,6 +406,9 @@ blockquote {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #e8e8e8;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero__image-collage .img-block--main {
@@ -385,12 +442,8 @@ blockquote {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
-}
-
-.portfolio-grid__featured {
-  grid-column: span 2;
 }
 
 .project-card {
@@ -398,8 +451,9 @@ blockquote {
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #f0f0f0;
-  aspect-ratio: 4/3;
+  aspect-ratio: 1/1;
   cursor: pointer;
+  -ms-grid-column-span: 2;
 }
 
 .project-card__image {
@@ -839,7 +893,7 @@ blockquote {
 /* =============================================
    ANIMATIONS
    ============================================= */
-/* .reveal {
+.reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
@@ -852,7 +906,7 @@ blockquote {
 
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; } */
+.reveal-delay-3 { transition-delay: 0.3s; }
 
 /* =============================================
    RESPONSIVE
@@ -862,20 +916,12 @@ blockquote {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .portfolio-grid__featured {
-    grid-column: span 2;
-  }
-
   .archive-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .hero__content {
     grid-template-columns: 1fr;
-  }
-
-  .hero__image-collage {
-    display: none;
   }
 }
 
@@ -956,4 +1002,278 @@ blockquote {
   color: var(--color-text-inverse);
   font-size: var(--text-2xl);
   line-height: 1;
+}
+
+.hero-image-container {
+  border: 3px solid purple;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: center;
+}
+
+/* =============================================
+   CONTACT PAGE
+   ============================================= */
+.contact-page {
+    padding-top: calc(var(--space-2xl) + 2rem);
+    padding-bottom: var(--space-xl);
+}
+
+.contact-page__header {
+    margin-bottom: var(--space-lg);
+}
+
+.contact-page__sub {
+    font-size: var(--text-lg);
+    color: #555;
+    margin-top: var(--space-sm);
+    max-width: 52ch;
+}
+
+.contact-page__email-note {
+    margin-top: var(--space-lg);
+    font-size: var(--text-sm);
+    color: #888;
+}
+
+.contact-page__email-note a {
+    text-decoration: underline;
+}
+
+/* =============================================
+   CONTACT FORM WRAPPER
+   ============================================= */
+.contact-form {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* =============================================
+   FORM GROUPS & INPUTS
+   ============================================= */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.form-hint {
+    font-size: var(--text-xs);
+    color: #888;
+    margin-top: -0.2rem;
+    max-width: none;
+}
+
+.req {
+    font-weight: 400;
+    font-size: var(--text-xs);
+    color: #888;
+    margin-left: 0.15em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.7em 0.9em;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    background: transparent;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 3px rgba(17,17,17,0.07);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* select arrow */
+.form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1em center;
+    padding-right: 2.5em;
+    cursor: pointer;
+}
+
+/* ── Name row ── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+}
+
+.form-subgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-subgroup input {
+    width: 100%;
+    padding: 0.7em 0.9em;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    background: transparent;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-subgroup input:focus {
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 3px rgba(17,17,17,0.07);
+}
+
+.form-sublabel {
+    font-size: var(--text-xs);
+    color: #888;
+}
+
+/* =============================================
+   FIELDSETS & RADIO BUTTONS
+   ============================================= */
+.form-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form-fieldset legend {
+    margin-bottom: 0.5rem;
+}
+
+.radio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-size: var(--text-base);
+    line-height: 1.4;
+}
+
+.radio-item input[type="radio"] {
+    /* Hide native radio */
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1.5px solid #aaa;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: border-color var(--transition-fast);
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.radio-item input[type="radio"]:checked {
+    border-color: var(--color-text);
+}
+
+/* Inner dot */
+.radio-item input[type="radio"]::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--color-text);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.radio-item input[type="radio"]:checked::after {
+    opacity: 1;
+}
+
+.radio-item input[type="radio"]:focus {
+    outline: 2px solid rgba(17,17,17,0.2);
+    outline-offset: 2px;
+}
+
+/* =============================================
+   SUBMIT BUTTON
+   ============================================= */
+.contact-form__submit {
+    align-self: flex-start;
+    padding: 0.65em 2.5em;
+    font-size: var(--text-sm);
+}
+
+/* =============================================
+   SUCCESS / ERROR MESSAGES
+   ============================================= */
+.contact-form__message {
+    max-width: 680px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-sm);
+}
+
+.contact-form__message--success {
+    border: 1.5px solid #2d6a4f;
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+.contact-form__message--error {
+    border: 1.5px solid #9b2226;
+    background: #fde8e8;
+    color: #6b1117;
+}
+
+.contact-form__message--error a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 }

@@ -23,10 +23,9 @@
                     <li><a href="<?php echo esc_url( home_url( '/work' ) ); ?>" class="site-nav__link">Work</a></li>
                     <li><a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="site-nav__link">About</a></li>
                     <li><a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="site-nav__link">Contact</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-nav__link">Resume / CV</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-nav__link">Shop</a></li>
                 </ul>
-                <a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="btn btn--outline-black">
-                    Let's Talk
-                </a>
                 <button class="menu-toggle" aria-label="Open menu" id="menu-toggle">
                     <span></span>
                     <span></span>

@@ -8,6 +8,5 @@
     <?php endwhile; else : ?>
         <p><?php esc_html_e( 'Nothing found.', 'coconella' ); ?></p>
     <?php endif; ?>
-    YOINDEX.PHP
 </div>
 <?php get_footer(); ?>

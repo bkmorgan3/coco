@@ -9,7 +9,7 @@
             <nav class="site-footer__links" aria-label="Footer Navigation">
                 <a href="<?php echo esc_url( home_url( '/work' ) ); ?>" class="site-footer__link">Work</a>
                 <a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="site-footer__link">About</a>
-                <a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="site-footer__link">Contact</a>
+                <a href="<?php echo esc_url( home_url( '/blog' ) ); ?>" class="site-footer__link">Blog</a>
             </nav>
 
             <p class="site-footer__copy">

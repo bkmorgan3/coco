@@ -3,41 +3,54 @@
 <!-- =============================================
      HERO
      ============================================= -->
-<section class="hero">
-  FrontPage
+<!-- <section style="border: 3px solid purple;" class="hero">
     <div class="container">
-        <div class="hero__content">
-            <div class="hero__text">
+        <div style="border: 2px dotted red;" class="hero__content">
+            <div style="border: 1px solid red;" class="hero__text">
                 <h1 class="hero__title reveal">
-                    <?php
-                    $headline = get_field( 'hero_headline' );
-                    echo $headline ? esc_html( $headline ) : get_bloginfo( 'name' );
-                    ?>
+                   Hero Thingy
                 </h1>
-                <?php if ( $subtext = get_field( 'hero_subtext' ) ) : ?>
-                    <p class="hero__subtitle reveal reveal-delay-1"><?php echo esc_html( $subtext ); ?></p>
-                <?php endif; ?>
-                <a href="<?php echo esc_url( home_url( '/work' ) ); ?>"
-                   class="btn btn--outline-black reveal reveal-delay-2">
-                    <?php echo esc_html( get_field( 'hero_cta_label' ) ?: 'View Work' ); ?>
-                </a>
             </div>
 
-            <div class="hero__image-collage reveal reveal-delay-1">
+            <div class="hero__image-collage reveal reveal-delay-1" style="border: 5px solid green;">
                 <?php if ( $main_img = get_field( 'hero_image_main' ) ) : ?>
-                    <div class="img-block img-block--main">
+                    <div class="hero-image-container">
                         <img src="<?php echo esc_url( $main_img['sizes']['project-feature'] ?? $main_img['url'] ); ?>"
                              alt="<?php echo esc_attr( $main_img['alt'] ); ?>"
                              loading="eager">
                     </div>
                 <?php endif; ?>
-                <?php if ( $sec_img = get_field( 'hero_image_secondary' ) ) : ?>
-                    <div class="img-block img-block--secondary">
-                        <img src="<?php echo esc_url( $sec_img['sizes']['project-thumb'] ?? $sec_img['url'] ); ?>"
-                             alt="<?php echo esc_attr( $sec_img['alt'] ); ?>"
-                             loading="eager">
-                    </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<section class="hero">
+    <div class="hero__bg-image">
+        <?php if ( $main_img = get_field( 'hero_image_main' ) ) : ?>
+            <img src="<?php echo esc_url( $main_img['sizes']['project-feature'] ?? $main_img['url'] ); ?>"
+                 alt="<?php echo esc_attr( $main_img['alt'] ); ?>"
+                 loading="eager">
+        <?php endif; ?>
+    </div>
+
+    <div class="container">
+        <div class="hero__content">
+            <div class="hero__text">
+               <?php if ( $logo = get_field( 'hero_logo' ) ) : ?>
+    <img class="hero__logo reveal"
+         src="<?php echo esc_url( $logo['url'] ); ?>"
+         alt="<?php echo esc_attr( $logo['alt'] ); ?>">
+<?php else : ?>
+    <h1 class="hero__title reveal">Hero Thingy</h1>
+<?php endif; ?>
+                <?php if ( $subtext = get_field( 'hero_subtext' ) ) : ?>
+                    <p class="hero__subtitle reveal reveal-delay-1"><?php echo esc_html( $subtext ); ?></p>
                 <?php endif; ?>
+                <!-- <a href="<?php echo esc_url( home_url( '/work' ) ); ?>"
+                   class="btn btn--outline-white reveal reveal-delay-2">
+                    <?php echo esc_html( get_field( 'hero_cta_label' ) ?: 'View Work' ); ?>
+                </a> -->
             </div>
         </div>
     </div>
@@ -48,10 +61,9 @@
      PORTFOLIO GRID
      ============================================= -->
 <section class="portfolio-section section">
-    PORTFOLIO
     <div class="container">
         <div class="portfolio-section__header reveal">
-            <h2>Portfolio</h2>
+            <h2>Highlights</h2>
             <a href="<?php echo esc_url( home_url( '/work' ) ); ?>"
                class="btn btn--outline-black">View All Work</a>
         </div>
@@ -62,7 +74,7 @@
         ?>
         <div class="portfolio-grid">
             <?php $i = 0; while ( $featured_projects->have_posts() ) : $featured_projects->the_post(); $i++; ?>
-                <article class="project-card <?php echo $i === 1 ? 'portfolio-grid__featured' : ''; ?> reveal"
+                <article style="border: 1px solid black;" class="project-card <?php echo $i === 1 ? 'portfolio-grid__featured' : ''; ?> reveal"
                          data-delay="<?php echo min( $i, 3 ); ?>">
                     <a href="<?php the_permalink(); ?>">
                         <?php if ( has_post_thumbnail() ) : ?>

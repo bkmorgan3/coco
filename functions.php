@@ -10,6 +10,9 @@ function coconella_setup() {
     // Enable featured images
     add_theme_support( 'post-thumbnails' );
 
+    add_image_size('project-feature', 1200, 800, true);
+    add_image_size('project-thumb', 600, 400, true);
+
     // Title tag
     add_theme_support( 'title-tag' );
 
@@ -406,36 +409,36 @@ function coconella_svg( $filename ) {
 // =============================================
 // CONTACT FORM HANDLER (AJAX)
 // =============================================
-function coconella_handle_contact_form() {
-    check_ajax_referer( 'coconella_nonce', 'nonce' );
+// function coconella_handle_contact_form() {
+//     check_ajax_referer( 'coconella_nonce', 'nonce' );
 
-    $name    = sanitize_text_field( $_POST['name'] ?? '' );
-    $email   = sanitize_email( $_POST['email'] ?? '' );
-    $message = sanitize_textarea_field( $_POST['message'] ?? '' );
+//     $name    = sanitize_text_field( $_POST['name'] ?? '' );
+//     $email   = sanitize_email( $_POST['email'] ?? '' );
+//     $message = sanitize_textarea_field( $_POST['message'] ?? '' );
 
-    if ( empty( $name ) || empty( $email ) || empty( $message ) ) {
-        wp_send_json_error( [ 'message' => 'Please fill in all fields.' ] );
-    }
+//     if ( empty( $name ) || empty( $email ) || empty( $message ) ) {
+//         wp_send_json_error( [ 'message' => 'Please fill in all fields.' ] );
+//     }
 
-    if ( ! is_email( $email ) ) {
-        wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
-    }
+//     if ( ! is_email( $email ) ) {
+//         wp_send_json_error( [ 'message' => 'Please enter a valid email address.' ] );
+//     }
 
-    $to      = get_option( 'admin_email' );
-    $subject = 'New contact from ' . $name;
-    $body    = "Name: {$name}\nEmail: {$email}\n\nMessage:\n{$message}";
-    $headers = [ 'Content-Type: text/plain; charset=UTF-8', "Reply-To: {$name} <{$email}>" ];
+//     $to      = get_option( 'admin_email' );
+//     $subject = 'New contact from ' . $name;
+//     $body    = "Name: {$name}\nEmail: {$email}\n\nMessage:\n{$message}";
+//     $headers = [ 'Content-Type: text/plain; charset=UTF-8', "Reply-To: {$name} <{$email}>" ];
 
-    $sent = wp_mail( $to, $subject, $body, $headers );
+//     $sent = wp_mail( $to, $subject, $body, $headers );
 
-    if ( $sent ) {
-        wp_send_json_success( [ 'message' => 'Message sent! I\'ll be in touch soon.' ] );
-    } else {
-        wp_send_json_error( [ 'message' => 'Something went wrong. Please try again.' ] );
-    }
-}
-add_action( 'wp_ajax_coconella_contact',        'coconella_handle_contact_form' );
-add_action( 'wp_ajax_nopriv_coconella_contact', 'coconella_handle_contact_form' );
+//     if ( $sent ) {
+//         wp_send_json_success( [ 'message' => 'Message sent! I\'ll be in touch soon.' ] );
+//     } else {
+//         wp_send_json_error( [ 'message' => 'Something went wrong. Please try again.' ] );
+//     }
+// }
+// add_action( 'wp_ajax_coconella_contact',        'coconella_handle_contact_form' );
+// add_action( 'wp_ajax_nopriv_coconella_contact', 'coconella_handle_contact_form' );
 
 
 // =============================================
@@ -445,3 +448,63 @@ remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'wlwmanifest_link' );
 remove_action( 'wp_head', 'rsd_link' );
 remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+
+// Contact Form
+add_action( 'admin_post_nopriv_coconella_contact_form', 'coconella_handle_contact_form' );
+add_action( 'admin_post_coconella_contact_form',        'coconella_handle_contact_form' );
+
+function coconella_handle_contact_form() {
+
+    // Verify nonce
+    if ( ! isset( $_POST['coconella_contact_nonce'] )
+        || ! wp_verify_nonce( $_POST['coconella_contact_nonce'], 'coconella_contact' ) ) {
+        wp_redirect( add_query_arg( 'contact', 'error', wp_get_referer() ) );
+        exit;
+    }
+
+    // Sanitize
+    $first_name   = sanitize_text_field( $_POST['first_name']   ?? '' );
+    $last_name    = sanitize_text_field( $_POST['last_name']    ?? '' );
+    $email        = sanitize_email(      $_POST['email']        ?? '' );
+    $phone        = sanitize_text_field( $_POST['phone']        ?? '' );
+    $subject      = sanitize_text_field( $_POST['subject']      ?? '' );
+    $message      = sanitize_textarea_field( $_POST['message']  ?? '' );
+    $service_type = sanitize_text_field( $_POST['service_type'] ?? '' );
+    $mural_size   = sanitize_text_field( $_POST['mural_size']   ?? '' );
+    $project_for  = sanitize_text_field( $_POST['project_for']  ?? '' );
+    $has_deadline = sanitize_text_field( $_POST['has_deadline'] ?? '' );
+    $budget       = sanitize_textarea_field( $_POST['budget']   ?? '' );
+    $referral     = sanitize_text_field( $_POST['referral']     ?? '' );
+
+    // Basic validation
+    if ( empty( $first_name ) || empty( $email ) || ! is_email( $email )
+        || empty( $phone ) || empty( $message ) ) {
+        wp_redirect( add_query_arg( 'contact', 'error', wp_get_referer() ) );
+        exit;
+    }
+
+    $to      = 'corinne.pulsinelle@gmail.com';
+    $subject_line = "New quote request: {$subject}";
+
+    $body  = "Name:          {$first_name} {$last_name}\n";
+    $body .= "Email:         {$email}\n";
+    $body .= "Phone:         {$phone}\n";
+    $body .= "Subject:       {$subject}\n\n";
+    $body .= "Project:\n{$message}\n\n";
+    $body .= "Service type:  {$service_type}\n";
+    $body .= "Mural size:    {$mural_size}\n";
+    $body .= "Project for:   {$project_for}\n";
+    $body .= "Has deadline:  {$has_deadline}\n";
+    $body .= "Budget:        {$budget}\n";
+    $body .= "Referral:      {$referral}\n";
+
+    $headers = [
+        'Content-Type: text/plain; charset=UTF-8',
+        "Reply-To: {$first_name} {$last_name} <{$email}>",
+    ];
+
+    $sent = wp_mail( $to, $subject_line, $body, $headers );
+
+    wp_redirect( add_query_arg( 'contact', $sent ? 'success' : 'error', wp_get_referer() ) );
+    exit;
+}
